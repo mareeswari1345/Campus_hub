@@ -35,29 +35,26 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="page">
       <Header />
       
-      <main className="flex-1">
-        {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-accent/5 py-16 md:py-24">
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAxOGMtNi42MjcgMC0xMiA1LjM3My0xMiAxMnM1LjM3MyAxMiAxMiAxMiAxMi01LjM3MyAxMi0xMi01LjM3My0xMi0xMi0xMnptMCAxOGMtMy4zMTQgMC02LTIuNjg2LTYtNnMyLjY4Ni02IDYtNiA2IDIuNjg2IDYgNi0yLjY4NiA2LTYgNnoiIGZpbGw9ImN1cnJlbnRDb2xvciIgZmlsbC1vcGFjaXR5PSIuMDMiLz48L2c+PC9zdmc+')] opacity-50" />
+      <main className="main">
+        <section className="hero">
+          <div className="hero-pattern" />
           
-          <div className="container relative">
-            <div className="max-w-3xl mx-auto text-center animate-fade-in-up">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-                <Sparkles className="h-4 w-4" />
+          <div className="container">
+            <div className="hero-content animate-fade-in-up">
+              <div className="hero-badge">
+                <Sparkles style={{ width: "1rem", height: "1rem" }} />
                 <span>Spring Semester 2025</span>
               </div>
               
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground mb-6 leading-tight">
+              <h1 className="hero-title">
                 Discover & Join
-                <span className="block bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                  College Events
-                </span>
+                <span className="hero-title-gradient">College Events</span>
               </h1>
               
-              <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+              <p className="hero-description">
                 Explore workshops, hackathons, cultural fests, and more. 
                 Connect with your community and create unforgettable memories.
               </p>
@@ -65,8 +62,7 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Events Section */}
-        <section className="py-12 md:py-16">
+        <section className="events-section">
           <div className="container">
             <FilterSection
               searchQuery={searchQuery}
@@ -79,38 +75,33 @@ const Index = () => {
               hasActiveFilters={hasActiveFilters}
             />
 
-            <div className="mt-8">
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-2">
-                  <Calendar className="h-5 w-5 text-primary" />
-                  <h2 className="text-xl font-semibold text-foreground">
-                    {hasActiveFilters ? "Filtered Events" : "Upcoming Events"}
-                  </h2>
+            <div style={{ marginTop: "2rem" }}>
+              <div className="events-header">
+                <div className="events-title">
+                  <Calendar style={{ width: "1.25rem", height: "1.25rem", color: "var(--primary)" }} />
+                  <h2>{hasActiveFilters ? "Filtered Events" : "Upcoming Events"}</h2>
                 </div>
-                <span className="text-sm text-muted-foreground">
+                <span className="events-count">
                   {filteredEvents.length} event{filteredEvents.length !== 1 ? "s" : ""} found
                 </span>
               </div>
 
               {filteredEvents.length > 0 ? (
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="events-grid">
                   {filteredEvents.map((event, index) => (
                     <EventCard key={event.id} event={event} index={index} />
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-16 animate-fade-in">
-                  <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-4">
-                    <Calendar className="h-8 w-8 text-muted-foreground" />
+                <div className="empty-state animate-fade-in">
+                  <div className="empty-state-icon">
+                    <Calendar style={{ width: "2rem", height: "2rem", color: "var(--muted-foreground)" }} />
                   </div>
-                  <h3 className="text-lg font-semibold text-foreground mb-2">No events found</h3>
-                  <p className="text-muted-foreground mb-4">
+                  <h3 className="empty-state-title">No events found</h3>
+                  <p className="empty-state-text">
                     Try adjusting your filters or search query
                   </p>
-                  <button
-                    onClick={clearFilters}
-                    className="text-primary font-medium hover:underline"
-                  >
+                  <button onClick={clearFilters} className="empty-state-link">
                     Clear all filters
                   </button>
                 </div>
