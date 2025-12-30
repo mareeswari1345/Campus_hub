@@ -1,16 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { CheckCircle2, ArrowLeft, User, Hash, Building2, Mail } from "lucide-react";
-import { Button } from "./ui/button";
-import { Input } from "./ui/input";
-import { Label } from "./ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "./ui/select";
+import { CheckCircle2, ArrowLeft, User, Hash, Building2, Mail, ChevronDown } from "lucide-react";
 import { departments } from "@/data/events";
 import type { Event } from "@/data/events";
 
@@ -60,32 +50,29 @@ const RegistrationForm = ({ event }: RegistrationFormProps) => {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center animate-scale-in">
-        <div className="text-center max-w-md mx-auto p-8">
-          <div className="w-20 h-20 rounded-full gradient-primary flex items-center justify-center mx-auto mb-6 shadow-soft">
-            <CheckCircle2 className="h-10 w-10 text-primary-foreground" />
+      <div className="success-container animate-scale-in">
+        <div className="success-content">
+          <div className="success-icon">
+            <CheckCircle2 />
           </div>
-          <h2 className="text-2xl font-bold text-foreground mb-2">
-            Registration Successful!
-          </h2>
-          <p className="text-muted-foreground mb-6">
-            You have successfully registered for <span className="font-semibold text-foreground">{event.title}</span>. 
+          <h2 className="success-title">Registration Successful!</h2>
+          <p className="success-text">
+            You have successfully registered for <strong>{event.title}</strong>. 
             A confirmation email has been sent to {formData.email}.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button 
-              variant="outline" 
+          <div className="success-actions">
+            <button 
+              className="btn btn-outline"
               onClick={() => navigate(`/event/${event.id}`)}
-              className="hover:border-primary hover:text-primary"
             >
               View Event
-            </Button>
-            <Button 
-              onClick={() => navigate("/")} 
-              className="gradient-primary shadow-soft"
+            </button>
+            <button 
+              className="btn btn-primary"
+              onClick={() => navigate("/")}
             >
               Browse More Events
-            </Button>
+            </button>
           </div>
         </div>
       </div>
@@ -93,98 +80,94 @@ const RegistrationForm = ({ event }: RegistrationFormProps) => {
   }
 
   return (
-    <div className="max-w-xl mx-auto animate-fade-in-up">
-      <Button
-        variant="ghost"
+    <div className="registration-form-container animate-fade-in-up">
+      <button
+        className="btn btn-ghost"
         onClick={() => navigate(-1)}
-        className="mb-6 text-muted-foreground hover:text-foreground"
+        style={{ marginBottom: "1.5rem" }}
       >
-        <ArrowLeft className="h-4 w-4 mr-2" />
+        <ArrowLeft style={{ width: "1rem", height: "1rem" }} />
         Back
-      </Button>
+      </button>
 
-      <div className="bg-card rounded-2xl p-6 md:p-8 shadow-card border border-border/50">
-        <div className="mb-6">
-          <h2 className="text-2xl font-bold text-foreground mb-1">Register for Event</h2>
-          <p className="text-muted-foreground">{event.title}</p>
+      <div className="card registration-form-card">
+        <div className="registration-form-header">
+          <h2 className="registration-form-title">Register for Event</h2>
+          <p className="registration-form-subtitle">{event.title}</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div className="space-y-2">
-            <Label htmlFor="name" className="text-foreground flex items-center gap-2">
-              <User className="h-4 w-4 text-muted-foreground" />
+        <form onSubmit={handleSubmit} className="registration-form">
+          <div className="form-group">
+            <label className="form-label">
+              <User />
               Full Name
-            </Label>
-            <Input
-              id="name"
+            </label>
+            <input
+              type="text"
               placeholder="Enter your full name"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className={`bg-background ${errors.name ? "border-destructive" : "border-border"} focus:border-primary`}
+              className={`input ${errors.name ? "input-error" : ""}`}
             />
-            {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
+            {errors.name && <p className="form-error">{errors.name}</p>}
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="registerNumber" className="text-foreground flex items-center gap-2">
-              <Hash className="h-4 w-4 text-muted-foreground" />
+          <div className="form-group">
+            <label className="form-label">
+              <Hash />
               Register Number
-            </Label>
-            <Input
-              id="registerNumber"
+            </label>
+            <input
+              type="text"
               placeholder="e.g., 2021CS001"
               value={formData.registerNumber}
               onChange={(e) => setFormData({ ...formData, registerNumber: e.target.value })}
-              className={`bg-background ${errors.registerNumber ? "border-destructive" : "border-border"} focus:border-primary`}
+              className={`input ${errors.registerNumber ? "input-error" : ""}`}
             />
-            {errors.registerNumber && <p className="text-xs text-destructive">{errors.registerNumber}</p>}
+            {errors.registerNumber && <p className="form-error">{errors.registerNumber}</p>}
           </div>
 
-          <div className="space-y-2">
-            <Label className="text-foreground flex items-center gap-2">
-              <Building2 className="h-4 w-4 text-muted-foreground" />
+          <div className="form-group">
+            <label className="form-label">
+              <Building2 />
               Department
-            </Label>
-            <Select 
-              value={formData.department} 
-              onValueChange={(value) => setFormData({ ...formData, department: value })}
-            >
-              <SelectTrigger className={`bg-background ${errors.department ? "border-destructive" : "border-border"} focus:border-primary`}>
-                <SelectValue placeholder="Select your department" />
-              </SelectTrigger>
-              <SelectContent className="bg-popover border-border">
+            </label>
+            <div className="select-wrapper">
+              <select
+                value={formData.department}
+                onChange={(e) => setFormData({ ...formData, department: e.target.value })}
+                className={`select ${errors.department ? "input-error" : ""}`}
+              >
+                <option value="">Select your department</option>
                 {departments.filter(d => d !== "All Departments").map((dept) => (
-                  <SelectItem key={dept} value={dept} className="focus:bg-muted">
+                  <option key={dept} value={dept}>
                     {dept}
-                  </SelectItem>
+                  </option>
                 ))}
-              </SelectContent>
-            </Select>
-            {errors.department && <p className="text-xs text-destructive">{errors.department}</p>}
+              </select>
+              <ChevronDown className="select-arrow" style={{ width: "1rem", height: "1rem" }} />
+            </div>
+            {errors.department && <p className="form-error">{errors.department}</p>}
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="email" className="text-foreground flex items-center gap-2">
-              <Mail className="h-4 w-4 text-muted-foreground" />
+          <div className="form-group">
+            <label className="form-label">
+              <Mail />
               Email Address
-            </Label>
-            <Input
-              id="email"
+            </label>
+            <input
               type="email"
               placeholder="your.email@college.edu"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className={`bg-background ${errors.email ? "border-destructive" : "border-border"} focus:border-primary`}
+              className={`input ${errors.email ? "input-error" : ""}`}
             />
-            {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
+            {errors.email && <p className="form-error">{errors.email}</p>}
           </div>
 
-          <Button 
-            type="submit" 
-            className="w-full gradient-primary shadow-soft hover:opacity-90 transition-opacity h-12 text-base font-semibold"
-          >
+          <button type="submit" className="btn btn-primary form-submit">
             Complete Registration
-          </Button>
+          </button>
         </form>
       </div>
     </div>

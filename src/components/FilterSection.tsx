@@ -1,13 +1,4 @@
-import { Search, SlidersHorizontal, X } from "lucide-react";
-import { Input } from "./ui/input";
-import { Button } from "./ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "./ui/select";
+import { Search, SlidersHorizontal, X, ChevronDown } from "lucide-react";
 import { departments } from "@/data/events";
 
 interface FilterSectionProps {
@@ -32,55 +23,50 @@ const FilterSection = ({
   hasActiveFilters,
 }: FilterSectionProps) => {
   return (
-    <div className="bg-card rounded-2xl p-5 shadow-card border border-border/50 animate-fade-in">
-      <div className="flex items-center gap-2 mb-4">
-        <SlidersHorizontal className="h-5 w-5 text-primary" />
-        <h2 className="font-semibold text-foreground">Filter Events</h2>
+    <div className="filter-section animate-fade-in">
+      <div className="filter-header">
+        <SlidersHorizontal style={{ width: "1.25rem", height: "1.25rem", color: "var(--primary)" }} />
+        <h2 className="filter-title">Filter Events</h2>
         {hasActiveFilters && (
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={onClearFilters}
-            className="ml-auto text-muted-foreground hover:text-foreground h-8"
-          >
-            <X className="h-4 w-4 mr-1" />
+          <button className="btn btn-ghost filter-clear" onClick={onClearFilters}>
+            <X style={{ width: "1rem", height: "1rem" }} />
             Clear
-          </Button>
+          </button>
         )}
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        {/* Search */}
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input
+      <div className="filter-grid">
+        <div className="input-wrapper">
+          <Search className="input-icon" style={{ width: "1rem", height: "1rem" }} />
+          <input
+            type="text"
             placeholder="Search events..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10 bg-background border-border focus:border-primary"
+            className="input input-with-icon"
           />
         </div>
 
-        {/* Department Filter */}
-        <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
-          <SelectTrigger className="bg-background border-border focus:border-primary">
-            <SelectValue placeholder="Select Department" />
-          </SelectTrigger>
-          <SelectContent className="bg-popover border-border">
+        <div className="select-wrapper">
+          <select
+            value={selectedDepartment}
+            onChange={(e) => setSelectedDepartment(e.target.value)}
+            className="select"
+          >
             {departments.map((dept) => (
-              <SelectItem key={dept} value={dept} className="focus:bg-muted">
+              <option key={dept} value={dept}>
                 {dept}
-              </SelectItem>
+              </option>
             ))}
-          </SelectContent>
-        </Select>
+          </select>
+          <ChevronDown className="select-arrow" style={{ width: "1rem", height: "1rem" }} />
+        </div>
 
-        {/* Date Filter */}
-        <Input
+        <input
           type="date"
           value={selectedDate}
           onChange={(e) => setSelectedDate(e.target.value)}
-          className="bg-background border-border focus:border-primary"
+          className="input"
         />
       </div>
     </div>
