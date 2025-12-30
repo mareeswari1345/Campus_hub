@@ -2,6 +2,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import RegistrationForm from "@/components/RegistrationForm";
+import { Button } from "@/components/ui/button";
 import { events } from "@/data/events";
 
 const Register = () => {
@@ -12,15 +13,15 @@ const Register = () => {
 
   if (!event) {
     return (
-      <div className="page">
+      <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="main" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <div className="animate-fade-in" style={{ textAlign: "center" }}>
-            <h2 style={{ fontSize: "1.5rem", fontWeight: 700, marginBottom: "0.5rem" }}>Event Not Found</h2>
-            <p style={{ color: "var(--muted-foreground)", marginBottom: "1rem" }}>The event you're looking for doesn't exist.</p>
-            <button onClick={() => navigate("/")} className="btn btn-primary">
+        <main className="flex-1 flex items-center justify-center">
+          <div className="text-center animate-fade-in">
+            <h2 className="text-2xl font-bold text-foreground mb-2">Event Not Found</h2>
+            <p className="text-muted-foreground mb-4">The event you're looking for doesn't exist.</p>
+            <Button onClick={() => navigate("/")} className="gradient-primary">
               Back to Events
-            </button>
+            </Button>
           </div>
         </main>
         <Footer />
@@ -29,10 +30,10 @@ const Register = () => {
   }
 
   return (
-    <div className="page">
+    <div className="min-h-screen flex flex-col">
       <Header />
       
-      <main className="main" style={{ padding: "2rem 0 3rem" }}>
+      <main className="flex-1 py-8 md:py-12">
         <div className="container">
           <RegistrationForm event={event} />
         </div>
